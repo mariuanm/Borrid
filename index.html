@@ -1,155 +1,377 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>borrid</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
+<meta charset="UTF-8">
+<title>borrid – stop being bored</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .container {
-      width: 90%;
-      max-width: 400px;
-      background: #111827;
-      padding: 20px;
-      border-radius: 20px;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-      text-align: center;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    h1 {
-      margin-bottom: 10px;
-      font-size: 28px;
-      letter-spacing: 2px;
-    }
+.overlay {
+  background: rgba(0,0,0,0.7);
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+}
 
-    select, button {
-      width: 100%;
-      margin: 10px 0;
-      padding: 10px;
-      border-radius: 10px;
-      border: none;
-      font-size: 16px;
-    }
+h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
 
-    button {
-      background: #6366f1;
-      color: white;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+.big-text {
+  font-weight: bold;
+  color: #818cf8;
+  margin-bottom: 10px;
+}
 
-    button:hover {
-      background: #4f46e5;
-    }
+select, button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+}
 
-    .idea {
-      margin-top: 20px;
-      font-size: 18px;
-      padding: 15px;
-      background: #1f2937;
-      border-radius: 12px;
-    }
-  </style>
+button {
+  background: #6366f1;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4f46e5;
+}
+
+.idea {
+  margin-top: 15px;
+  padding: 15px;
+  background: #111827;
+  border-radius: 12px;
+  font-size: 17px;
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
-    <h1>borrid</h1>
-    <p>Not bored anymore.</p>
 
-    <select id="age">
-      <option value="">Your age</option>
-      <option>13-15</option>
-      <option>16-18</option>
-      <option>18+</option>
-    </select>
+<div class="overlay">
+  <h1>borrid</h1>
+  <div class="big-text">STOP BEING BORED</div>
 
-    <select id="mood">
-      <option value="">Mood</option>
-      <option>bored</option>
-      <option>tired</option>
-      <option>stressed</option>
-      <option>energetic</option>
-    </select>
+  <select id="interest">
+    <option value="">Pick an interest</option>
+    <option value="sports">sports</option>
+    <option value="money">money</option>
+    <option value="creative">creative</option>
+    <option value="gaming">gaming</option>
+    <option value="fitness">fitness</option>
+  </select>
 
-    <select id="time">
-      <option value="">Time available</option>
-      <option>5 min</option>
-      <option>15 min</option>
-      <option>30+ min</option>
-    </select>
+  <button onclick="generateIdea()">Get Idea</button>
+  <button onclick="generateIdea()">Another One</button>
 
-    <select id="interest">
-      <option value="">Interest</option>
-      <option>sports</option>
-      <option>money</option>
-      <option>creative</option>
-      <option>social</option>
-      <option>gaming</option>
-    </select>
+  <div class="idea" id="ideaBox">Your idea will appear here</div>
+</div>
 
-    <button onclick="generateIdea()">Get Idea</button>
+<script>
+const ideas = {
 
-    <div class="idea" id="ideaBox">Your idea will show here</div>
-  </div>
+sports: [
+"Do a 100-touch juggling challenge",
+"Train only your weak foot",
+"Sprint 10 times full speed",
+"Practice penalties",
+"Do wall passes for 10 minutes",
+"Beat your juggling record",
+"Copy a pro move",
+"Dribble cones fast",
+"Practice shooting accuracy",
+"Play 1v1",
+"Create a drill",
+"Train first touch",
+"Practice volleys",
+"Record yourself training",
+"Train nonstop for 15 minutes",
+"Try freestyle tricks",
+"Dribble without looking down",
+"Set a no-mistake challenge",
+"Train in tight space",
+"Do reaction drills",
+"Run a timed mile",
+"Practice balance",
+"Play a different sport",
+"Quick feet drills",
+"Challenge a friend",
+"Make a training plan",
+"Practice turns",
+"Use both feet",
+"Dribble long distance",
+"Train with music",
+"Set a crazy goal",
+"Train slow motion",
+"Work on speed",
+"Shadow train",
+"Practice under pressure",
+"Train reactions",
+"Do skill combos",
+"Try no-look passes",
+"Train like game day",
+"Play small space",
+"Balance drills",
+"Explosive training",
+"Practice headers",
+"Train tired",
+"Try new skills",
+"Set weekly goals",
+"Practice control",
+"Train harder",
+"Push limits",
+"Stay consistent"
+],
 
-  <script>
-    function generateIdea() {
-      const mood = document.getElementById("mood").value;
-      const time = document.getElementById("time").value;
-      const interest = document.getElementById("interest").value;
+money: [
+"Brainstorm a business idea",
+"List 10 ways to make money",
+"Find items to sell",
+"Research teen income ideas",
+"Offer a service",
+"Plan a mini business",
+"Watch a finance video",
+"Flip something",
+"Help someone for money",
+"Create a brand name",
+"Design a logo",
+"Write business ideas",
+"Look at trending products",
+"Solve a problem",
+"Research side hustles",
+"Plan your first $100",
+"Ask someone how they earn",
+"Think of monetizable skills",
+"Start a project",
+"Offer help locally",
+"Check marketplace apps",
+"Think long-term income",
+"Set a money goal",
+"Learn investing basics",
+"Sell something small",
+"Write a plan",
+"Study a brand",
+"Think online income",
+"Start daily ideas",
+"Create a challenge",
+"Offer something to friends",
+"Learn pricing",
+"Provide value",
+"Write an offer",
+"Analyze businesses",
+"Learn supply/demand",
+"Try freelancing",
+"List skills to learn",
+"Think scaling ideas",
+"Learn marketing",
+"Come up with offers",
+"Think unique",
+"Plan next move",
+"Take action",
+"Write notes",
+"Find opportunities",
+"Study success",
+"Think bigger",
+"Stay consistent",
+"Build discipline"
+],
 
-      let ideas = [];
+creative: [
+"Design a brand",
+"Make a logo",
+"Create a video",
+"Write a story",
+"Start a YouTube idea",
+"Draw something",
+"Make a beat",
+"Edit photos",
+"Create clothing idea",
+"Make a mood board",
+"Write lyrics",
+"Sketch a house",
+"Create content idea",
+"Think of a game",
+"Design an app",
+"Write a script",
+"Make a project",
+"Create a poster",
+"Try digital art",
+"Draw from memory",
+"Make a playlist",
+"Tell a story",
+"Invent a product",
+"Create something weird",
+"Make something funny",
+"Try a challenge",
+"Make a series",
+"Try animation",
+"Create a character",
+"Draw future you",
+"Make a comic",
+"Remix something",
+"Make an edit",
+"Try new style",
+"Think outside box",
+"Use prompts",
+"Create daily",
+"Try tools",
+"Write something new",
+"Explore ideas",
+"Push limits",
+"Build concept",
+"Try bold idea",
+"Make unique",
+"Express yourself",
+"Create for fun",
+"Make meaning",
+"Experiment",
+"Enjoy process",
+"Stay creative"
+],
 
-      if (interest === "sports") {
-        ideas = [
-          "Go outside and do a 10-minute skill challenge",
-          "Practice shooting or dribbling drills",
-          "Watch highlights and copy one move"
-        ];
-      } 
-      else if (interest === "money") {
-        ideas = [
-          "Research a way to make money your age",
-          "Flip something you own for profit",
-          "Brainstorm a simple business idea"
-        ];
-      }
-      else if (interest === "creative") {
-        ideas = [
-          "Design a logo for a fake brand",
-          "Make a short video",
-          "Write a story or idea"
-        ];
-      }
-      else if (interest === "gaming") {
-        ideas = [
-          "Try a new game mode or challenge",
-          "Play with a goal (win streak, speed run)",
-          "Watch a pro and learn one trick"
-        ];
-      }
-      else {
-        ideas = [
-          "Text a friend and start a convo",
-          "Go outside for a short walk",
-          "Clean your room for 10 minutes"
-        ];
-      }
+gaming: [
+"Try no-loss challenge",
+"Play a new game",
+"Speedrun a level",
+"Use weird strategy",
+"Play with friends",
+"Win streak goal",
+"Watch a pro",
+"Copy strategy",
+"Change settings",
+"Play new mode",
+"Challenge yourself",
+"Try no deaths",
+"Set time goal",
+"Risky playstyle",
+"Improve skills",
+"Record gameplay",
+"Analyze mistakes",
+"Challenge run",
+"Play casual",
+"Play competitive",
+"Try new weapons",
+"Explore game",
+"Funny challenge",
+"Use handicap",
+"Focus one skill",
+"Carry a game",
+"Play for fun",
+"Try tactics",
+"Learn new tricks",
+"Push limits",
+"Try random play",
+"Test builds",
+"Play under pressure",
+"High score goal",
+"No-hit run",
+"Try new genre",
+"Play offline",
+"Custom games",
+"Reaction test",
+"Play smarter",
+"Challenge mode",
+"Restrictions run",
+"Learn mechanics",
+"Improve reactions",
+"Play differently",
+"Challenge friend",
+"Try new style",
+"Get better",
+"Have fun",
+"Enjoy game"
+],
 
-      const randomIdea = ideas[Math.floor(Math.random() * ideas.length)];
-      document.getElementById("ideaBox").innerText = randomIdea;
-    }
-  </script>
+fitness: [
+"10-minute workout",
+"Push-up challenge",
+"Core workout",
+"Plank challenge",
+"Stretch",
+"Go for run",
+"Sprint intervals",
+"Jump rope",
+"Do squats",
+"Try exercise",
+"Set fitness goal",
+"Track progress",
+"Flexibility work",
+"HIIT workout",
+"Core training",
+"Lunges",
+"Explosive moves",
+"Wall sits",
+"Endurance training",
+"Fix form",
+"Bodyweight workout",
+"Train legs",
+"Train upper body",
+"Challenge set",
+"Build stamina",
+"Stay consistent",
+"Push limits",
+"New routine",
+"Build discipline",
+"Stay active",
+"Train smart",
+"Balance work",
+"Fix weak areas",
+"Try yoga",
+"Mobility work",
+"Train daily",
+"Build habits",
+"Focus health",
+"Stay consistent",
+"Try new",
+"Improve gradually",
+"Challenge yourself",
+"Stay motivated",
+"Work hard",
+"Keep going",
+"Train purposefully",
+"Improve daily",
+"Stay disciplined",
+"Push through",
+"Finish strong"
+]
+
+};
+
+function generateIdea() {
+  const interest = document.getElementById("interest").value;
+
+  if (!interest || !ideas[interest]) {
+    document.getElementById("ideaBox").innerText = "Pick an interest first";
+    return;
+  }
+
+  const list = ideas[interest];
+  const random = list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById("ideaBox").innerText = random;
+}
+</script>
+
 </body>
 </html>
